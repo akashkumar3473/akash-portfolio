@@ -1,0 +1,493 @@
+/* ===============================
+   CERTIFICATES — PREMIUM
+================================= */
+
+.certificates-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 28px;
+
+    margin-top: 50px;
+}
+
+/* ===============================
+   CERTIFICATE CARD
+================================= */
+
+.certificate-card {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(168, 85, 247, 0.07),
+            rgba(99, 102, 241, 0.035)
+        ),
+        var(--bg-card);
+
+    border: 1px solid rgba(168, 85, 247, 0.14);
+
+    border-radius: 24px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.certificate-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(168, 85, 247, 0.6),
+        transparent
+    );
+
+    z-index: 3;
+}
+
+.certificate-card:hover {
+    transform: translateY(-9px);
+
+    border-color:
+        rgba(168, 85, 247, 0.42);
+
+    box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(168, 85, 247, 0.12);
+}
+
+/* ===============================
+   CERTIFICATE IMAGE
+================================= */
+
+.certificate-image-wrapper {
+    position: relative;
+
+    overflow: hidden;
+
+    background: #12101a;
+}
+
+.certificate-image {
+    width: 100%;
+    height: 220px;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.4s ease;
+}
+
+.certificate-card:hover .certificate-image {
+    transform: scale(1.05);
+
+    filter:
+        brightness(1.04)
+        saturate(1.05);
+}
+
+/* ===============================
+   HOVER OVERLAY
+================================= */
+
+.certificate-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(11, 10, 16, 0.82),
+            rgba(58, 32, 85, 0.78)
+        );
+
+    color: var(--text-light);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease;
+}
+
+.certificate-card:hover .certificate-overlay {
+    opacity: 1;
+}
+
+.certificate-overlay svg {
+    color: var(--primary);
+
+    filter:
+        drop-shadow(
+            0 0 12px rgba(168, 85, 247, 0.65)
+        );
+}
+
+.certificate-overlay span {
+    font-size: 14px;
+
+    font-weight: 650;
+
+    letter-spacing: 0.3px;
+}
+
+/* ===============================
+   CARD CONTENT
+================================= */
+
+.certificate-content {
+    padding: 24px;
+}
+
+.certificate-content h3 {
+    margin: 0 0 10px;
+
+    font-size: 21px;
+
+    font-weight: 750;
+
+    color: var(--text-h);
+}
+
+.certificate-content p {
+    margin: 0 0 8px;
+
+    color: var(--primary);
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+.certificate-content span {
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+/* ===============================
+   MODAL
+================================= */
+
+.certificate-modal {
+    position: fixed;
+
+    inset: 0;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(5, 4, 9, 0.86);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    z-index: 2000;
+}
+
+/* ===============================
+   MODAL CONTENT
+================================= */
+
+.certificate-modal-content {
+    width: 90%;
+    max-width: 1000px;
+
+    max-height: 90vh;
+
+    position: relative;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(168, 85, 247, 0.08),
+            rgba(99, 102, 241, 0.035)
+        ),
+        #12101a;
+
+    border:
+        1px solid rgba(168, 85, 247, 0.2);
+
+    border-radius: 26px;
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.55),
+        0 0 45px rgba(168, 85, 247, 0.08);
+}
+
+/* ===============================
+   MODAL IMAGE
+================================= */
+
+.modal-full-img {
+    width: 100%;
+    height: auto;
+
+    max-height: 70vh;
+
+    display: block;
+
+    object-fit: contain;
+
+    background: #0b0a10;
+}
+
+/* ===============================
+   MODAL INFORMATION
+================================= */
+
+.modal-info {
+    padding: 28px 30px 32px;
+}
+
+.modal-info h2 {
+    margin-bottom: 8px;
+
+    color: var(--text-h);
+}
+
+.modal-info p {
+    color: var(--primary);
+
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+.modal-info > span {
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+/* ===============================
+   BADGE
+================================= */
+
+.modal-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 16px;
+
+    margin-bottom: 18px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(168, 85, 247, 0.1);
+
+    border:
+        1px solid rgba(168, 85, 247, 0.18);
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    font-weight: 650;
+}
+
+/* ===============================
+   VERIFY BUTTON
+================================= */
+
+.verify-btn {
+    margin-top: 20px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 12px 22px;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 10px 28px rgba(168, 85, 247, 0.2);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.verify-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 14px 35px rgba(168, 85, 247, 0.32);
+}
+
+/* ===============================
+   CLOSE BUTTON
+================================= */
+
+.modal-close-btn {
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(168, 85, 247, 0.2);
+
+    background:
+        rgba(11, 10, 16, 0.78);
+
+    color: var(--text-light);
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.modal-close-btn:hover {
+    transform: rotate(90deg);
+
+    background:
+        rgba(168, 85, 247, 0.14);
+
+    border-color:
+        rgba(168, 85, 247, 0.45);
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    .certificates-grid {
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+    }
+
+    .certificate-image {
+        height: 210px;
+    }
+
+    .certificate-modal {
+        padding: 12px;
+    }
+
+    .certificate-modal-content {
+        width: 95%;
+
+        max-height: 94vh;
+
+        border-radius: 22px;
+    }
+
+    .modal-full-img {
+        max-height: 55vh;
+    }
+
+    .modal-info {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .certificate-card {
+        border-radius: 20px;
+    }
+
+    .certificate-image {
+        height: 190px;
+    }
+
+    .certificate-content {
+        padding: 20px;
+    }
+
+    .certificate-content h3 {
+        font-size: 19px;
+    }
+
+    .modal-close-btn {
+        width: 42px;
+        height: 42px;
+
+        top: 12px;
+        right: 12px;
+    }
+
+    .modal-info {
+        padding: 20px;
+    }
+}
