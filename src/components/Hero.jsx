@@ -1,114 +1,64 @@
-import profile from "../assets/profile.png";
-import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight, Code, Laptop } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import profile from "../assets/profile.webp";
+import profileSmall from "../assets/profile-small.webp";
+
+const profiles = [
+  { name: "GitHub", href: "https://github.com/akashkumar3473", Icon: FaGithub },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/akash3473/", Icon: FaLinkedinIn },
+  { name: "LeetCode", href: "https://leetcode.com/u/akash_kumar_7050/", Icon: Code },
+  { name: "Codolio", href: "https://codolio.com/profile/akash7050", Icon: Laptop },
+];
 
 function Hero() {
-    const texts = [
-        "Full Stack Developer",
-        "DSA Enthusiast",
-        "Problem Solver"
-    ];
-    const [textIndex, setTextIndex] = useState(0);
-    const [displayText, setDisplayText] =
-        useState("");
-    const [isDeleting, setIsDeleting] =
-        useState(false);
-    useEffect(() => {
-        const currentText = texts[textIndex];
-        const timeout = setTimeout(() => {
-            if (!isDeleting) {
-                setDisplayText(
-                    currentText.substring(
-                        0,
-                        displayText.length + 1
-                    )
-                );
-                if (displayText === currentText) {
-                    setTimeout(() => {
-                        setIsDeleting(true);
-                    }, 1200);
-                }
-            } else {
-                setDisplayText(
-                    currentText.substring(
-                        0,
-                        displayText.length - 1
-                    )
-                );
-                if (displayText === "") {
-                    setIsDeleting(false);
-                    setTextIndex(
-                        (prev) =>
-                            (prev + 1) % texts.length
-                    );
-                }
-            }
-        }, isDeleting ? 50 : 100);
-        return () => clearTimeout(timeout);
-    }, [displayText, isDeleting, textIndex]);
-    return (
-        <section id="home" className="hero">
-            <div className="hero-left">
-                <h1>
-                    Hello, I'm Akash Kumar
-                </h1>
-                <h2>{displayText}</h2>
-                <p>
-                    Aspiring Full Stack Developer
-                    skilled in building scalable backend
-                    applications using Python,Java,Next.js,
-                    and MySQL,PostgreSQL.
-                </p>
-                <div className="hero-buttons">
-                    <a
-                        href="#contact"
-                        className="primary-btn"
-                    >
-                        Hire Me
-                    </a>
-                    <a
-                        href="https://drive.google.com/file/d/1z7oItatr6H1k9olKP3D05kNcAsrknKU2/view?usp=drivesdk"
-                        download
-                        className="secondary-btn"
-                    >
-                        Download CV
-                    </a>
-                </div>
-                {/* SOCIAL ICONS */}
-                <div className="social-icons">
-                    <a
-                        href="https://www.linkedin.com/in/akash3473/"
-                        target="_blank"
-                    >
-                        <i className="bx bxl-linkedin"></i>
-                    </a>
-                    <a
-                        href="https://github.com/akashkumar3473"
-                        target="_blank"
-                        >
-                        <i className="bx bxl-github"></i>
-                    </a>
-                    <a
-                        href="https://leetcode.com/u/akash_kumar_7050/"
-                        target="_blank"
-                        >
-                        <i className="bx bx-code-alt"></i>
-                    </a>
-                    <a
-                        href="https://codolio.com/profile/akash7050"
-                        target="_blank"
-                        >
-                        <i className="bx bx-laptop"></i>
-                    </a>
-                </div>
-            </div>
-            <div className="hero-right">
-                <img
-                    src={profile}
-                    alt="profile"
-                />
-            </div>
-        </section>
-    );
+  return (
+    <section id="home" className="hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="hero-role">Software developer</p>
+        <h1 id="hero-title">Akash Kumar</h1>
+        <p className="hero-description">
+          I build full-stack web apps and applied AI tools, combining React
+          interfaces with Python APIs and machine learning.
+        </p>
+
+        <div className="hero-actions">
+          <a href="#projects" className="hero-link hero-link-primary">
+            View projects <ArrowDown size={17} aria-hidden="true" />
+          </a>
+          <a
+            href="https://drive.google.com/file/d/1z7oItatr6H1k9olKP3D05kNcAsrknKU2/view?usp=drivesdk"
+            className="hero-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View résumé <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+
+        <ul className="hero-profiles" aria-label="Profiles">
+          {profiles.map(({ name, href, Icon }) => (
+            <li key={name}>
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
+                <Icon size={19} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="hero-portrait">
+        <img
+          src={profile}
+          srcSet={`${profileSmall} 360w, ${profile} 720w`}
+          sizes="(max-width: 670px) 188px, (max-width: 860px) 240px, (max-width: 1130px) 30vw, 334px"
+          alt="Portrait of Akash Kumar"
+          width={720}
+          height={964}
+          fetchPriority="high"
+        />
+      </div>
+    </section>
+  );
 }
 
 export default Hero;

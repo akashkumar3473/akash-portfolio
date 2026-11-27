@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 
 import emailjs from "@emailjs/browser";
 
@@ -9,6 +9,8 @@ import {
     Send,
     CheckCircle,
     AlertCircle,
+    Code,
+    Laptop,
 } from "lucide-react";
 
 import {
@@ -127,7 +129,7 @@ function Contact() {
                                     rel="noopener noreferrer"
                                     aria-label="LeetCode"
                                 >
-                                    <i className="bx bx-code-alt"></i>
+                                    <Code aria-hidden="true" />
                                 </a>
 
                                 <a
@@ -136,7 +138,7 @@ function Contact() {
                                     rel="noopener noreferrer"
                                     aria-label="Codolio"
                                 >
-                                    <i className="bx bx-laptop"></i>
+                                    <Laptop aria-hidden="true" />
                                 </a>
 
                             </div>

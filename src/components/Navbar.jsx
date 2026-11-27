@@ -1,144 +1,95 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Moon, Palette, Sun, X } from "lucide-react";
 
-import {
-    Sun,
-    Moon,
-    Palette,
-    Menu,
-    X,
-} from "lucide-react";
+const sections = [
+  { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "certificates", label: "Certificates" },
+  { id: "contact", label: "Contact" },
+];
+
+const themes = [
+  { id: "light", label: "Light theme", Icon: Sun },
+  { id: "dark", label: "Dark theme", Icon: Moon },
+  { id: "blue", label: "Blue theme", Icon: Palette },
+];
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState("dark");
+  const menuButton = useRef(null);
+  const navigation = useRef(null);
 
-    const [menuOpen, setMenuOpen] =
-        useState(false);
+  useEffect(() => {
+    const themeClass = `${theme}-theme`;
+    document.body.classList.add(themeClass);
 
-    const [theme, setTheme] =
-        useState("blue");
+    return () => document.body.classList.remove(themeClass);
+  }, [theme]);
 
-    /* THEME CHANGE */
+  useEffect(() => {
+    if (menuOpen) {
+      navigation.current?.querySelector("a")?.focus();
+    }
+  }, [menuOpen]);
 
-    useEffect(() => {
+  function handleMenuKey(event) {
+    if (event.key === "Escape" && menuOpen) {
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    }
+  }
 
-        document.body.classList.remove(
-            "light-theme",
-            "dark-theme",
-            "blue-theme"
-        );
+  return (
+    <header className="navbar" onKeyDown={handleMenuKey}>
+      <a className="logo" href="#home" onClick={() => setMenuOpen(false)}>
+        Akash<span>.</span>
+      </a>
 
-        document.body.classList.add(
-            `${theme}-theme`
-        );
+      <nav
+        ref={navigation}
+        id="portfolio-navigation"
+        className={menuOpen ? "nav-links open" : "nav-links"}
+        aria-label="Main navigation"
+      >
+        {sections.map(({ id, label }) => (
+          <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+            {label}
+          </a>
+        ))}
+      </nav>
 
-    }, [theme]);
-
-    return (
-
-        <header className="navbar">
-
-            {/* LOGO */}
-
-            <div className="logo">
-                Akash<span>.</span>
-            </div>
-
-            {/* LINKS */}
-
-            <nav
-                className={`nav-links ${
-                    menuOpen ? "open" : ""
-                }`}
+      <div className="nav-actions">
+        <div className="theme-options" role="group" aria-label="Color theme">
+          {themes.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              className="icon-btn"
+              aria-label={label}
+              aria-pressed={theme === id}
+              title={label}
+              onClick={() => setTheme(id)}
             >
-
-                <a href="#home">Home</a>
-
-                <a href="#about">About</a>
-
-                <a href="#skills">Skills</a>
-
-                <a href="#projects">
-                    Projects
-                </a>
-
-                <a href="#certificates">
-                    Certificates
-                </a>
-
-                <a href="#contact">
-                    Contact
-                </a>
-
-            </nav>
-
-            {/* ACTIONS */}
-
-            <div className="nav-actions">
-
-                {/* WHITE */}
-
-                <button
-                    className={`icon-btn ${
-                        theme === "light"
-                            ? "active"
-                            : ""
-                    }`}
-                    onClick={() =>
-                        setTheme("light")
-                    }
-                >
-                    <Sun size={18} />
-                </button>
-
-                {/* BLACK */}
-
-                <button
-                    className={`icon-btn ${
-                        theme === "dark"
-                            ? "active"
-                            : ""
-                    }`}
-                    onClick={() =>
-                        setTheme("dark")
-                    }
-                >
-                    <Moon size={18} />
-                </button>
-
-                {/* BLUE */}
-
-                <button
-                    className={`icon-btn ${
-                        theme === "blue"
-                            ? "active"
-                            : ""
-                    }`}
-                    onClick={() =>
-                        setTheme("blue")
-                    }
-                >
-                    <Palette size={18} />
-                </button>
-
-                {/* MOBILE */}
-
-                <button
-                    className="mobile-menu-btn"
-                    onClick={() =>
-                        setMenuOpen(
-                            !menuOpen
-                        )
-                    }
-                >
-                    {menuOpen ? (
-                        <X size={22} />
-                    ) : (
-                        <Menu size={22} />
-                    )}
-                </button>
-
-            </div>
-        </header>
-    );
+              <Icon size={16} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <button
+          ref={menuButton}
+          type="button"
+          className="mobile-menu-btn"
+          aria-expanded={menuOpen}
+          aria-controls="portfolio-navigation"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+        </button>
+      </div>
+    </header>
+  );
 }
 
 export default Navbar;

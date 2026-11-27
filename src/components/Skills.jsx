@@ -9,20 +9,12 @@ import {
 } from "react-icons/fa";
 
 import {
-    SiSpringboot,
     SiMysql,
     SiJavascript,
-    SiMongodb,
     SiPostgresql,
-    SiC,
-    SiCplusplus,
-    SiApachemaven,
     SiNextdotjs,
     SiFastapi,
 } from "react-icons/si";
-
-import { MdApi } from "react-icons/md";
-import { TbBraces } from "react-icons/tb";
 
 function Skills() {
     const skills = [

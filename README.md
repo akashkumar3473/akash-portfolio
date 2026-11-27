@@ -25,7 +25,7 @@
 
 This portfolio is designed to provide a professional overview of my technical journey, projects, skills, certifications, and experience.
 
-It combines a modern dark UI with purple/indigo gradients, glassmorphism cards, responsive layouts, interactive project and certificate sections, and a functional contact form.
+It combines a responsive dark design with purple accents, a selected project grid, certificate previews, and an EmailJS contact form.
 
 ---
 
@@ -59,55 +59,37 @@ It combines a modern dark UI with purple/indigo gradients, glassmorphism cards, 
 
 ## 📌 Features
 
-- 🌌 Premium dark portfolio interface
-- 🎨 Purple & indigo modern visual theme
-- 📱 Fully responsive design
-- 🧭 Fixed glassmorphism navigation bar
-- 👨‍💻 Hero section with introduction and social links
-- 👤 About section
-- 🧠 Technical skills showcase
-- 💼 Project showcase
-- 🏆 Interactive certificates section
-- 🔍 Certificate preview modal
-- 📬 Functional contact form
-- 📧 Email delivery through EmailJS
-- 🔗 GitHub, LinkedIn, LeetCode and Codolio links
-- ✨ Hover animations and interactive UI elements
-- 🚀 Production deployment on Vercel
+- Responsive layout with selected work near the top
+- Résumé, GitHub, LinkedIn, LeetCode, and Codolio links
+- Keyboard-accessible project and certificate previews
+- EmailJS contact form
+- Production deployment on Vercel
 
 ---
 
 ## 💼 Featured Projects
 
-### 🪞 Smart Mirror
+### Multi-Agent AI Workspace
 
-An IoT-based smart mirror project integrating electronics, sensors and software to provide an interactive smart-device experience.
+A workspace that coordinates specialized AI agents for requirements, architecture, code generation, and testing.
 
-**Technologies:** IoT, Embedded Systems, Electronics
+[Source code](https://github.com/akashkumar3473/Multi-agent-workspace1)
 
----
+### Crop Recommendation System
 
-### 👟 Smart Shoes for Blind People
+A machine-learning web app that recommends a crop from soil nutrients and environmental conditions.
 
-A smart wearable concept designed to assist visually impaired users through obstacle detection and intelligent feedback.
+[Source code](https://github.com/akashkumar3473/AI-Base-Crop-Recommendation-System)
 
-**Technologies:** Embedded Systems, Sensors, Arduino
+### AI-Powered Fashion Styling Advisor
 
----
+A web app that uses a language model to generate personal styling recommendations.
 
-### 🚁 Ball Drone
+[Source code](https://github.com/akashkumar3473/Generative-AI-Powered-Fashion-Recommendation-System)
 
-A compact UAV project focused on flight control and aerial robotics.
+### Portfolio V2
 
-**Technologies:** Pixhawk, UAV, Flight Control, Electronics
-
----
-
-### 🤖 AI-Based Personal Styling System
-
-An AI-powered system designed to provide personalized styling recommendations using computer vision and machine learning concepts.
-
-**Technologies:** Python, AI/ML, Computer Vision
+This React and Vite portfolio, including selected projects, credentials, and contact information.
 
 ---
 
@@ -158,7 +140,13 @@ Greater Noida, Uttar Pradesh, India
 
 ## 🚀 Run Locally
 
-Clone the repository:
+Use a Node.js version supported by Vite 8, such as Node.js 22.12 or later.
 
 ```bash
 git clone https://github.com/akashkumar3473/akash-portfolio.git
+cd akash-portfolio
+npm ci
+npm run dev
+```
+
+Run `npm run build` to create the production site in `dist/`.

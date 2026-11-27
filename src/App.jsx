@@ -10,13 +10,16 @@ import Certificates from "./components/Certificates";
 function App() {
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Certificates />
-      <Contact />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <About />
+        <Skills />
+        <Certificates />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

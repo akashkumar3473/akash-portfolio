@@ -1,218 +1,175 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const projects = [
+  {
+    title: "Multi-Agent AI Workspace",
+    image: "/images/multi-agent.webp",
+    description:
+      "A development workspace that coordinates specialized AI agents to plan, build, test, and document an application.",
+    details:
+      "Separate agents handle requirements analysis, architecture, code generation, testing, and documentation. A FastAPI backend coordinates the workflow and stores project data in PostgreSQL.",
+    tech: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
+    github: "https://github.com/akashkumar3473/Multi-agent-workspace1",
+  },
+  {
+    title: "Crop Recommendation System",
+    image: "/images/crop.webp",
+    description:
+      "A machine learning app that recommends crops based on soil nutrients and environmental conditions.",
+    details:
+      "The web app turns inputs such as soil nutrients, pH, temperature, and rainfall into ranked crop suggestions.",
+    tech: ["React", "Python", "MySQL", "Machine learning"],
+    live: "https://ai-base-crop-recommendation-system-swart.vercel.app/",
+    github: "https://github.com/akashkumar3473/AI-Base-Crop-Recommendation-System",
+  },
+  {
+    title: "AI-Powered Fashion Styling Advisor",
+    image: "/images/style.webp",
+    description:
+      "A styling app that uses photo analysis and generative AI to suggest outfits and color palettes.",
+    details:
+      "The app combines skin tone analysis from an uploaded photo with Groq-powered recommendations for outfits, colors, and shopping options.",
+    tech: ["JavaScript", "Bootstrap", "Groq", "Llama 3.3"],
+    live: "https://style-sense-generative-ai-powered-fashion-recommenda-h7nm5xsei.vercel.app/",
+    github: "https://github.com/akashkumar3473/Generative-AI-Powered-Fashion-Recommendation-System",
+  },
+  {
+    title: "Portfolio V2",
+    image: "/images/pp.webp",
+    description:
+      "A personal site that brings together my software projects, skills, and certifications.",
+    details:
+      "Built with React and Vite, this portfolio includes responsive project and certificate previews and an EmailJS contact form.",
+    tech: ["React", "Vite", "JavaScript", "CSS"],
+    github: "https://github.com/akashkumar3473/akash-portfolio",
+  },
+];
 
 function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null);
+  const dialogRef = useRef(null);
+  const triggerRef = useRef(null);
 
-    const [selectedProject, setSelectedProject] =
-        useState(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (selectedProject && !dialog.open) {
+      dialog.showModal();
+    }
+  }, [selectedProject]);
 
-    const projects = [
+  function openProject(project, event) {
+    triggerRef.current = event.currentTarget;
+    setSelectedProject(project);
+  }
 
-        {
-            title: "Crop Recommendation System",
+  function closeProject() {
+    setSelectedProject(null);
+    triggerRef.current?.focus();
+  }
 
-            image: "/images/crop.png",
+  return (
+    <section id="projects" className="section projects-section">
+      <h2>Selected work</h2>
 
-            description:
-                "This project is a Machine Learning based web application that recommends the most suitable crop based on soil nutrients and environmental conditions.",
-
-            tech: [
-                "React.js",
-                "MYSQL",
-                "Python",
-                "Machine Learning"
-            ],
-
-            live: "https://ai-base-crop-recommendation-system-swart.vercel.app/",
-
-            github: "https://github.com/akashkumar3473/AI-Base-Crop-Recommendation-System.git",
-        },
-        {
-            title: "Multi-Agent AI WorkSpace",
-
-            image: "/images/multi-agent.png",
-
-            description:
-                "An AI-powered development workspace where multiple specialized AI agents collaborate to analyze requirements, design architecture, generate code, test applications, and create documentation automatically.",
-
-            tech: [
-                "Python",
-                "PostgreSQL",
-                "FastAPI",
-                "React",
-                "TypeScript",
-                "JWT Authentication",
-            ],
-
-            live: "#",
-
-            github: "https://github.com/akashkumar3473/Multi-agent-workspace1.git",
-        },
-
-        {
-            title: "AI-Powered Fashion Styling Advisor",
-
-            image: "/images/style.png",
-
-            description:
-                "StyleAI is a professional web application that leverages Groq's LLaMA 3.3 70B AI model to provide comprehensive personal styling recommendations.",
-
-            tech: [
-                "HTML5",
-                "CSS3",
-                "JavaScript",
-                "Bootstrap",
-                "Groq LLaMA 3.3 70B"
-            ],
-
-            live: "https://style-sense-generative-ai-powered-fashion-recommenda-h7nm5xsei.vercel.app/",
-
-            github: "https://github.com/akashkumar3473/Generative-AI-Powered-Fashion-Recommendation-System.git",
-        },
-
-        {
-            title: "Portfolio V2",
-
-            image: "/images/pp.png",
-
-            description:
-                "A modern and responsive personal portfolio website showcasing projects, technical skills, and achievements. Built with a clean UI, smooth animations, and optimized performance for an engaging user experience.",
-
-            tech: [
-                "React",
-                "JavaScript",
-                "CSS3",
-                "React Router",
-            ],
-
-            live: "",
-
-            github: "",
-        },
-    ];
-
-    return (
-
-        <section
-            id="projects"
-            className="section projects-section"
-        >
-
-            <h2>Projects</h2>
-
-            <div className="project-grid">
-
-                {projects.map((project, index) => (
-
-                    <div
-                        className="project-card"
-                        key={index}
-                        onClick={() =>
-                            setSelectedProject(project)
-                        }
-                    >
-
-                        <div className="project-image">
-
-                            <img
-                                src={project.image}
-                                alt={project.title}
-                            />
-
-                        </div>
-
-                        <div className="project-content">
-
-                            <h3>{project.title}</h3>
-
-                            <p>
-                                {project.description}
-                            </p>
-
-                            <div className="project-tech">
-
-                                {project.tech.map(
-                                    (item, i) => (
-
-                                        <span key={i}>
-                                            {item}
-                                        </span>
-                                    )
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                ))}
+      <div className="project-grid">
+        {projects.map((project) => (
+          <article className="project-card" key={project.title}>
+            <div className="project-image">
+              <img src={project.image} alt="" loading="lazy" decoding="async" />
             </div>
-            {/* MODAL */}
-            {selectedProject && (
-                <div className="project-modal">
-                    <div className="modal-content">
-                        {/* CLOSE */}
-                        <button
-                            className="close-btn"
-                            onClick={() =>
-                                setSelectedProject(null)
-                            }
-                        >
-                            ✕
-                        </button>
-                        {/* LEFT */}
-                        <div className="modal-image">
-                            <img
-                                src={selectedProject.image}
-                                alt=""
-                            />
-                        </div>
-                        {/* RIGHT */}
-                        <div className="modal-details">
-                            <h3>
-                                {selectedProject.title}
-                            </h3>
-                            <h4>
-                                TECHNOLOGIES USED
-                            </h4>
-                            <div className="project-tech">
-                                {selectedProject.tech.map(
-                                    (item, i) => (
-                                        <span key={i}>
-                                            {item}
-                                        </span>
-                                    )
-                                )}
-                            </div>
-                            <h4>
-                                PROJECT OVERVIEW
-                            </h4>
-                            <p>
-                                {
-                                    selectedProject.description
-                                }
-                            </p>
-                            <div className="project-buttons">
 
-                                <a
-                                    href={
-                                        selectedProject.live
-                                    }
-                                    className="view-btn primary"
-                                >
-                                    Live
-                                </a>
+            <div className="project-content">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div className="project-tech">
+                {project.tech.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+              <div className="project-buttons">
+                <button
+                  type="button"
+                  className="view-btn primary"
+                  aria-label={`View details for ${project.title}`}
+                  aria-haspopup="dialog"
+                  onClick={(event) => openProject(project, event)}
+                >
+                  View details
+                </button>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    className="view-btn secondary"
+                    aria-label={`${project.title} on GitHub`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
 
-                                <a
-                                    href={
-                                        selectedProject.github
-                                    }
-                                    className="view-btn secondary"
-                                >
-                                    Github
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
-        </section>
-    );
+      <dialog
+        ref={dialogRef}
+        className="project-modal"
+        aria-labelledby="project-dialog-title"
+        onClose={closeProject}
+      >
+        {selectedProject && (
+          <div className="modal-content">
+            <button
+              type="button"
+              className="close-btn"
+              aria-label="Close project details"
+              onClick={() => dialogRef.current.close()}
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+
+            <div className="modal-image">
+              <img src={selectedProject.image} alt={`Screenshot of ${selectedProject.title}`} />
+            </div>
+
+            <div className="modal-details">
+              <h3 id="project-dialog-title">{selectedProject.title}</h3>
+              <p>{selectedProject.details}</p>
+              <div className="project-tech">
+                {selectedProject.tech.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+              <div className="project-buttons">
+                {selectedProject.live && (
+                  <a
+                    href={selectedProject.live}
+                    className="view-btn primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live demo
+                  </a>
+                )}
+                {selectedProject.github && (
+                  <a
+                    href={selectedProject.github}
+                    className="view-btn secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on GitHub
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </section>
+  );
 }
+
 export default Projects;
