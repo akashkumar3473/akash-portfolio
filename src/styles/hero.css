@@ -1,0 +1,174 @@
+.chai-hero {
+    container: portfolio-hero / inline-size;
+    width: min(var(--page-width), calc(100% - 2 * var(--page-gutter)));
+    margin-inline: auto;
+    padding-block: clamp(6.35rem, 11vw, 8rem) clamp(3rem, 7vw, 5.4rem);
+}
+
+.chai-hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+}
+
+.chai-hero-centered {
+    justify-items: center;
+    text-align: center;
+}
+
+.chai-hero-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.chai-hero-centered .chai-hero-copy {
+    align-items: center;
+}
+
+.chai-hero-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    padding: 0.325rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-light);
+    font-size: 0.79rem;
+    font-weight: 550;
+}
+
+.chai-hero-badge::after {
+    position: absolute;
+    top: -1px;
+    right: 0.75rem;
+    width: 1.4rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c8794a, transparent);
+    content: "";
+}
+
+.chai-hero h1 {
+    color: var(--text-light);
+    font-size: clamp(2.625rem, 9cqi, 4.75rem);
+    font-weight: 600;
+    line-height: 1.035;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+}
+
+.chai-hero-lead {
+    max-width: 43ch;
+    margin-top: clamp(0.85rem, 2.65vw, 1.55rem);
+    color: var(--text-muted);
+    font-size: clamp(1rem, 2.55cqi, 1.25rem);
+    line-height: 1.68;
+}
+
+.chai-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+}
+
+.chai-hero-centered .chai-hero-actions {
+    justify-content: center;
+}
+
+[data-slot="button"].chai-hero-cta {
+    min-height: 44px;
+}
+
+.chai-hero-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.85rem;
+    list-style: none;
+}
+
+.chai-hero-profiles a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 0.45rem;
+    color: var(--text-muted);
+}
+
+.chai-hero-profiles a:hover {
+    background: var(--surface-muted);
+    color: var(--text-light);
+}
+
+.chai-hero-media {
+    position: relative;
+    isolation: isolate;
+    width: min(calc(100% - 2.25rem), 14.5rem);
+    margin-inline-start: 1.125rem;
+}
+
+.chai-hero-media::before,
+.chai-hero-media::after {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+}
+
+.chai-hero-media::before {
+    inset: -1.75rem -1rem;
+    background: radial-gradient(ellipse, color-mix(in srgb, var(--primary) 11%, transparent), transparent 70%);
+}
+
+.chai-hero-media::after {
+    inset: -1.2rem -1.125rem;
+    background: linear-gradient(155deg, var(--border-color), transparent 70%);
+    clip-path: polygon(
+        evenodd,
+        50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%, 50% 0%,
+        50% 0.5%, 0.5% 25.25%, 0.5% 74.75%, 50% 99.5%,
+        99.5% 74.75%, 99.5% 25.25%, 50% 0.5%
+    );
+}
+
+.chai-hero-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 0.93;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: var(--surface);
+}
+
+@container portfolio-hero (min-width: 41.5rem) {
+    .chai-hero-layout:not(.chai-hero-centered) {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+    }
+
+    .chai-hero-media {
+        width: min(calc(100% - 2.25rem), 20.5rem);
+        justify-self: center;
+        margin-inline-start: 0;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .chai-hero-media img {
+        transition: transform 240ms ease;
+    }
+
+    .chai-hero-media img:hover {
+        transform: scale(1.025);
+    }
+}

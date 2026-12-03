@@ -1,5 +1,6 @@
-import { ArrowDown, ArrowUpRight, Code, Laptop } from "lucide-react";
+import { Code, Laptop } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { HeroBlock } from "./chai-ui/HeroBlock";
 import profile from "../assets/profile.webp";
 import profileSmall from "../assets/profile-small.webp";
 
@@ -10,54 +11,47 @@ const profiles = [
   { name: "Codolio", href: "https://codolio.com/profile/akash7050", Icon: Laptop },
 ];
 
+const primary = { label: "View projects", href: "#projects" };
+const secondary = {
+  label: "View résumé",
+  href: "https://drive.google.com/file/d/1z7oItatr6H1k9olKP3D05kNcAsrknKU2/view?usp=drivesdk",
+  external: true,
+};
+
 function Hero() {
   return (
-    <section id="home" className="hero" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <p className="hero-role">Software developer</p>
-        <h1 id="hero-title">Akash Kumar</h1>
-        <p className="hero-description">
-          I build full-stack web apps and applied AI tools, combining React
-          interfaces with Python APIs and machine learning.
-        </p>
-
-        <div className="hero-actions">
-          <a href="#projects" className="hero-link hero-link-primary">
-            View projects <ArrowDown size={17} aria-hidden="true" />
-          </a>
-          <a
-            href="https://drive.google.com/file/d/1z7oItatr6H1k9olKP3D05kNcAsrknKU2/view?usp=drivesdk"
-            className="hero-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View résumé <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
-        </div>
-
-        <ul className="hero-profiles" aria-label="Profiles">
-          {profiles.map(({ name, href, Icon }) => (
-            <li key={name}>
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
-                <Icon size={19} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="hero-portrait">
+    <HeroBlock
+      id="home"
+      badge="Software developer"
+      title="Akash Kumar"
+      primary={primary}
+      secondary={secondary}
+      media={
         <img
           src={profile}
           srcSet={`${profileSmall} 360w, ${profile} 720w`}
-          sizes="(max-width: 670px) 188px, (max-width: 860px) 240px, (max-width: 1130px) 30vw, 334px"
+          sizes="(max-width: 738px) 224px, (max-width: 1050px) 29vw, 328px"
           alt="Portrait of Akash Kumar"
           width={720}
           height={964}
           fetchPriority="high"
         />
-      </div>
-    </section>
+      }
+      profiles={
+        <ul className="chai-hero-profiles" aria-label="Profiles">
+          {profiles.map(({ name, href, Icon }) => (
+            <li key={name}>
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
+                <Icon size={18} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      }
+    >
+      I build full-stack web apps and <span className="highlight" data-slot="highlight">applied AI tools</span>,
+      combining React interfaces with Python APIs and machine learning.
+    </HeroBlock>
   );
 }
 

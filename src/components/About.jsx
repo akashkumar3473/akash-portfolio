@@ -16,16 +16,16 @@ function About() {
                         environment.
                     </p>
                     <div className="about-highlights">
-                        <div className="highlight">
+                        <div className="about-highlight">
                             ⚡ Clean Architecture
                         </div>
-                        <div className="highlight">
+                        <div className="about-highlight">
                             🚀 Full Stack Developer
                         </div>
-                        <div className="highlight">
+                        <div className="about-highlight">
                             🧠 DSA
                         </div>
-                        <div className="highlight">
+                        <div className="about-highlight">
                             🎯 Problem Solver
                         </div>
                     </div>

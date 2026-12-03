@@ -1,4 +1,14 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "./chai-ui/Button";
+import {
+  Card,
+  CardBody,
+  CardFooter,
+  CardMedia,
+  CardText,
+  CardTitle,
+} from "./chai-ui/Card";
+import { Chip } from "./chai-ui/Chip";
 
 const projects = [
   {
@@ -73,43 +83,44 @@ function Projects() {
 
       <div className="project-grid">
         {projects.map((project) => (
-          <article className="project-card" key={project.title}>
-            <div className="project-image">
+          <Card as="article" className="project-card" key={project.title}>
+            <CardMedia className="project-image">
               <img src={project.image} alt="" loading="lazy" decoding="async" />
-            </div>
+            </CardMedia>
 
-            <div className="project-content">
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
+            <CardBody className="project-content">
+              <CardTitle>{project.title}</CardTitle>
+              <CardText>{project.description}</CardText>
               <div className="project-tech">
                 {project.tech.map((technology) => (
-                  <span key={technology}>{technology}</span>
+                  <Chip key={technology}>{technology}</Chip>
                 ))}
               </div>
-              <div className="project-buttons">
-                <button
+              <CardFooter className="project-buttons">
+                <Button
                   type="button"
-                  className="view-btn primary"
+                  variant="soft"
                   aria-label={`View details for ${project.title}`}
                   aria-haspopup="dialog"
                   onClick={(event) => openProject(project, event)}
                 >
                   View details
-                </button>
+                </Button>
                 {project.github && (
-                  <a
-                    href={project.github}
-                    className="view-btn secondary"
-                    aria-label={`${project.title} on GitHub`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
+                  <Button asChild variant="ghost">
+                    <a
+                      href={project.github}
+                      aria-label={`${project.title} on GitHub`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub
+                    </a>
+                  </Button>
                 )}
-              </div>
-            </div>
-          </article>
+              </CardFooter>
+            </CardBody>
+          </Card>
         ))}
       </div>
 
@@ -121,47 +132,51 @@ function Projects() {
       >
         {selectedProject && (
           <div className="modal-content">
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               className="close-btn"
               aria-label="Close project details"
               onClick={() => dialogRef.current.close()}
             >
               <span aria-hidden="true">×</span>
-            </button>
+            </Button>
 
             <div className="modal-image">
               <img src={selectedProject.image} alt={`Screenshot of ${selectedProject.title}`} />
             </div>
 
             <div className="modal-details">
-              <h3 id="project-dialog-title">{selectedProject.title}</h3>
+              <CardTitle id="project-dialog-title">{selectedProject.title}</CardTitle>
               <p>{selectedProject.details}</p>
               <div className="project-tech">
                 {selectedProject.tech.map((technology) => (
-                  <span key={technology}>{technology}</span>
+                  <Chip key={technology}>{technology}</Chip>
                 ))}
               </div>
               <div className="project-buttons">
                 {selectedProject.live && (
-                  <a
-                    href={selectedProject.live}
-                    className="view-btn primary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live demo
-                  </a>
+                  <Button asChild variant="soft">
+                    <a
+                      href={selectedProject.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live demo
+                    </a>
+                  </Button>
                 )}
                 {selectedProject.github && (
-                  <a
-                    href={selectedProject.github}
-                    className="view-btn secondary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View on GitHub
-                  </a>
+                  <Button asChild variant={selectedProject.live ? "outline" : "soft"}>
+                    <a
+                      href={selectedProject.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View on GitHub
+                    </a>
+                  </Button>
                 )}
               </div>
             </div>

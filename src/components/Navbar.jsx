@@ -18,6 +18,7 @@ const themes = [
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("dark");
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 16);
   const menuButton = useRef(null);
   const navigation = useRef(null);
 
@@ -27,6 +28,15 @@ function Navbar() {
 
     return () => document.body.classList.remove(themeClass);
   }, [theme]);
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 16);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (menuOpen) {
@@ -42,7 +52,7 @@ function Navbar() {
   }
 
   return (
-    <header className="navbar" onKeyDown={handleMenuKey}>
+    <header className="navbar" data-scrolled={scrolled} onKeyDown={handleMenuKey}>
       <a className="logo" href="#home" onClick={() => setMenuOpen(false)}>
         Akash<span>.</span>
       </a>

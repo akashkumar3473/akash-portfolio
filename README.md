@@ -39,6 +39,7 @@ It combines a responsive dark design with purple accents, a selected project gri
 - 📱 Responsive Design
 - 🧩 Lucide React
 - 🔗 React Icons
+- [ChaiUI](https://ui.chaicode.com/) Hero, Button, Card, and Chip components, adapted for this portfolio
 
 ### Contact System
 
