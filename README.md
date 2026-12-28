@@ -70,11 +70,11 @@ It combines a responsive dark design with purple accents, a selected project gri
 
 ## 💼 Featured Projects
 
-### Multi-Agent AI Workspace
+### CodeForge AI · Multi-Agent AI Workspace
 
-A workspace that coordinates specialized AI agents for requirements, architecture, code generation, and testing.
+Five AI agents turn a brief into editable code, a test plan and documentation. The workspace saves completed steps so users can resume a failed run and preview the frontend in their browser.
 
-[Source code](https://github.com/akashkumar3473/Multi-agent-workspace1)
+[Source code](https://github.com/akashkumar3473/Multi-Agent-AI-Workspace)
 
 ### Crop Recommendation System
 

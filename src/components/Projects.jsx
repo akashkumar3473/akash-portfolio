@@ -12,14 +12,14 @@ import { Chip } from "./chai-ui/Chip";
 
 const projects = [
   {
-    title: "Multi-Agent AI Workspace",
+    title: "CodeForge AI",
     image: "/images/multi-agent.webp",
     description:
-      "A development workspace that coordinates specialized AI agents to plan, build, test, and document an application.",
+      "Five AI agents turn a brief into code you can edit and preview in the browser.",
     details:
-      "Separate agents handle requirements analysis, architecture, code generation, testing, and documentation. A FastAPI backend coordinates the workflow and stores project data in PostgreSQL.",
+      "FastAPI runs research and architecture in parallel, then coordinates coding, test planning and documentation. If a step fails, users can resume from saved progress without repeating completed work.",
     tech: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
-    github: "https://github.com/akashkumar3473/Multi-agent-workspace1",
+    github: "https://github.com/akashkumar3473/Multi-Agent-AI-Workspace",
   },
   {
     title: "Crop Recommendation System",
